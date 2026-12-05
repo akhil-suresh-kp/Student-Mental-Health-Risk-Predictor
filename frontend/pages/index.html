@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentWell | Risk Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <div id="page-loader">
+        <h2>StudentWell.</h2>
+        <div class="loader-spinner"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">StudentWell.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#insights">Insights</a>
+            <a href="#prediction">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="name">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='visuals/16632649_3840_2160_60fps.mp4') }}" type="video/mp4">
+        </video>
+
+        <div class="hero-content">
+
+            <p class="tagline reveal delay-1">
+                STUDENT WELL-BEING ANALYTICS
+            </p>
+
+            <h1 class="reveal delay-2">
+                Understand the Signs.<br>
+                <span>Support Student Well-Being.</span>
+            </h1>
+
+            <p class="intro reveal delay-3">
+                Explore how academic pressure, lifestyle habits and
+                mental well-being relate to student burnout and risk levels.
+            </p>
+
+            <a href="#about" class="btn reveal delay-4">
+                Explore Project
+            </a>
+
+            <a href="/predict" class="btn secondary reveal delay-5">
+                Check Risk Level
+            </a>
+        </div>
+    </section>
+
+    <section class="about reveal-on-scroll" id="about">
+        <h2>About the Project</h2>
+        <p>
+            This project uses machine learning to analyse student-related
+            academic, lifestyle and well-being factors and classify students
+            into Low, Medium or High risk categories.
+        </p>
+    </section>
+
+
+    <section class="model-performance reveal-on-scroll" id="performance">
+
+        <h2>Model Performance</h2>
+
+        <p class="performance-description">
+            Four machine learning classifiers were evaluated using
+            5-fold cross-validation to identify the best-performing
+            model for student risk classification.
+        </p>
+
+        <div class="performance-cards">
+
+            <div class="performance-card">
+                <h3>Accuracy</h3>
+                <div class="metric-value">86.54%</div>
+                <p>Overall classification accuracy</p>
+            </div>
+
+            <div class="performance-card">
+                <h3>Macro Precision</h3>
+                <div class="metric-value">78.69%</div>
+                <p>Average precision across three classes</p>
+            </div>
+
+            <div class="performance-card">
+                <h3>Macro Recall</h3>
+                <div class="metric-value">62.10%</div>
+                <p>Average recall across three classes</p>
+            </div>
+
+            <div class="performance-card">
+                <h3>Macro F1-Score</h3>
+                <div class="metric-value">66.06%</div>
+                <p>Balanced classification performance</p>
+            </div>
+
+        </div>
+
+        <div class="selected-model">
+            <h3>Selected Model: XGBoost Classifier</h3>
+            <p>
+                XGBoost achieved the highest Macro F1-score among
+                the four evaluated classification algorithms.
+            </p>
+        </div>
+
+    </section>
+
+
+    
+    <section class="insights reveal-on-scroll" id="insights">
+        <h2>Student Insights</h2>
+        <p class="insights-description">
+            Exploring patterns and trends in student well-being.
+        </p>
+
+        <div class="insight-charts">
+
+            <div class="chart-card reveal-on-scroll delay-1">
+                <h3>Risk Distribution</h3>
+                <p>Distribution of students across risk categories.</p>
+                <img src="{{ url_for('static', filename='visuals/risk_dist.png') }}"
+                    alt="Student Risk Distribution">
+            </div>
+
+            <div class="chart-card reveal-on-scroll delay-2">
+                <h3>Risk Across Academic Years</h3>
+                <p>Comparison of risk categories across academic years.</p>
+                <img src="{{ url_for('static', filename='visuals/across_year.png') }}"
+                    alt="Risk Distribution Across Academic Years">
+            </div>
+
+            <div class="chart-card reveal-on-scroll delay-3">
+                <h3>Average Stress Levels</h3>
+                <p>Average stress levels across academic years.</p>
+                <img src="{{ url_for('static', filename='visuals/average.png') }}"
+                    alt="Average Stress Levels">
+            </div>
+
+            <div class="chart-card reveal-on-scroll delay-3">
+                <h3>Average Screen Time</h3>
+                <p>Average screen time across academic years.</p>
+                <img src="{{ url_for('static', filename='visuals/screentime.png') }}"
+                    alt="Average Screen Time">
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="prediction reveal-on-scroll" id="prediction">
+        <h2>Explore Your Risk Level</h2>
+        <p>Enter relevant details to explore the model's prediction.</p>
+        <a href="/predict" class="btn">Get Started</a>
+    </section>
+
+    <footer>
+        <p>ICTAK DSA June 2026</p>
+        <p>Group II: Akhil Suresh | Amala Soy | Amalna K Harish | Gourinanda Sinoj</p>
+    </footer>
+    
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        const elements = document.querySelectorAll('.reveal-on-scroll');
+
+        elements.forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+
+    <!--Page Loading Animation-->
+    <script>
+    const startTime = Date.now();
+
+    window.addEventListener('load', function () {
+        const loader = document.getElementById('page-loader');
+
+        if (loader) {
+            const elapsedTime = Date.now() - startTime;
+            const remainingTime = Math.max(0, 1500 - elapsedTime);
+
+            setTimeout(function () {
+                loader.classList.add('hide');
+            }, remainingTime);
+        }
+    });
+    </script>
+
+</body>
+</html>

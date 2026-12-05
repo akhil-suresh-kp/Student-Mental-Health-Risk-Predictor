@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | Student Burnout Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+
+<body>
+
+    <div id="page-loader">
+        <h2>StudentWell.</h2>
+        <div class="loader-spinner"></div>
+        <p>Predicting..</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">StudentWell.</div>
+    </nav>
+
+
+    <section class="result-section">
+        <div class="result-container">
+
+            <h1>Prediction Result</h1>
+            <p class="result-subtitle">
+                Your assessment result is ready.
+            </p>
+
+            <div class="result-card">
+                <h2>Predicted Risk Level</h2>
+
+                <div class="risk-result">
+                    <span class="
+                        {% if prediction == 'High' %}high-risk
+                        {% elif prediction == 'Low' %}low-risk
+                        {% elif prediction == 'Medium' %}medium-risk
+                        {% endif %}
+                    ">
+                    {{ prediction }}
+                </div>
+
+            </div>
+
+            <div class="result-note">
+                <strong>Note:</strong>
+                This prediction is for educational purposes only.
+                It is not a clinical diagnosis or a substitute for
+                professional mental-health assessment.
+            </div>
+
+            <div class="result-actions">
+                <a href="/predict" class="btn">Try Again</a>
+                <a href="/" class="btn secondary-btn">Back to Home</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!--Page Load-->
+
+    <script>
+    const startTime = Date.now();
+
+    window.addEventListener('load', function () {
+        const loader = document.getElementById('page-loader');
+
+        if (loader) {
+            const elapsedTime = Date.now() - startTime;
+            const remainingTime = Math.max(0, 1500 - elapsedTime);
+
+            setTimeout(function () {
+                loader.classList.add('hide');
+            }, remainingTime);
+        }
+    });
+    </script>
+
+</body>
+</html>
